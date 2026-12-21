@@ -4,6 +4,7 @@ import { services, slug } from "./data";
 import { Lab } from "./tools";
 import Sand from "./sand";
 import { Showcase, Method } from "./experience";
+import { Testimonials } from "./testimonials";
 import { pageMeta, Schema } from "./seo";
 export const metadata = pageMeta("");
 export default function Home() {
@@ -87,6 +88,7 @@ export default function Home() {
         </div>
         <Lab />
       </section>
+      <Testimonials />
       <section className="band">
         <Image
           src="/dunes.png"

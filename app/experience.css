@@ -185,6 +185,79 @@
   display: block;
   height: 24px;
 }
+.testimonials {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 32px 5vw;
+}
+.testimonials h2 {
+  align-self: start;
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+.quoteSlides {
+  display: grid;
+}
+.quoteSlides figure {
+  grid-area: 1 / 1;
+}
+.quoteSlides figure[aria-hidden="true"] {
+  visibility: hidden;
+}
+.testimonials blockquote {
+  font:
+    italic clamp(32px, 3.8vw, 66px) / 1.13 "Instrument Serif",
+    serif;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.testimonials figcaption {
+  margin-top: 30px;
+  font-size: 15px;
+  color: var(--gold);
+}
+.testimonials figcaption span {
+  margin-inline: 8px;
+}
+.quoteNav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+.quoteNav button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #a68b71;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.quoteNav button:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: var(--ink);
+}
+@media (min-width: 921px) {
+  .quoteSlides {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+  .quoteNav {
+    align-self: end;
+  }
+}
+@media (max-width: 920px) {
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quoteSlides figure[aria-hidden="false"] {
+    animation: enter 0.45s ease-out;
+  }
+}
 .band {
   position: relative;
   isolation: isolate;
