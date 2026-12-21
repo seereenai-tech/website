@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowLeft, Plus, Minus } from "lucide-react";
 
 export function Motion() {
   const route = usePathname();
@@ -36,7 +35,7 @@ export function Motion() {
     );
     main
       .querySelectorAll(
-        "h2,.row,.pageLead,.showImage,.methodGrid,.quotes,.tool,form,.band p",
+        "h2,.row,.pageLead,.showImage,.methodGrid,.tool,form,.band p",
       )
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -44,11 +43,18 @@ export function Motion() {
   return null;
 }
 
-export function EditorialImage({ name }: { name: string }) {
+export function EditorialImage({
+  name,
+  preload = false,
+}: {
+  name: string;
+  preload?: boolean;
+}) {
   return (
     <div className="editorial">
       <Image
         src={"/" + name + ".png"}
+        preload={preload}
         fill
         sizes="(max-width: 760px) 95vw, 50vw"
         alt=""
@@ -56,25 +62,8 @@ export function EditorialImage({ name }: { name: string }) {
     </div>
   );
 }
-const work = [
-  [
-    "ops",
-    "Operations dashboard",
-    "Follow a task from intake to completion. See where work queues up, how long each step takes and which exceptions need a person.",
-    "Explore data services",
-    "/services/data-intelligence",
-  ],
-  [
-    "mobile",
-    "Mobile AI assistant",
-    "Give field teams a way to ask about a repair, attach a photo and find the relevant instructions without searching through manuals.",
-    "Explore AI agents",
-    "/services/ai-autonomous-agents",
-  ],
-];
 export function Showcase() {
-  const [active, change] = useState(0);
-  const [image, title, desc, cta, url] = work[active];
+  const [mobile, setMobile] = useState(false);
   return (
     <section className="wrap blockSection showcase" id="showcase">
       <div className="eyebrow">
@@ -85,33 +74,46 @@ export function Showcase() {
         Software in <em>focus.</em>
       </h2>
       <div className="showImage">
-        <div className="tabs panel">
-          {["Dashboard", "AI assistant"].map((t, i) => (
-            <button
-              key={t}
-              onClick={() => change(i)}
-              aria-pressed={i === active}
-            >
-              {t}
-            </button>
-          ))}
+        <div className="tabs">
+          <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+            Dashboard
+          </button>
+          <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+            Field assistant
+          </button>
         </div>
-        <div className="scene" key={image}>
+        <div className="scene" key={String(mobile)}>
           <Image
             fill
-            alt={title + " concept in the desert"}
+            alt={
+              mobile
+                ? "Mobile field assistant"
+                : "Operations dashboard concept in the desert"
+            }
             sizes="90vw"
-            src={"/" + image + ".png"}
+            src={mobile ? "/field.png" : "/ops.png"}
           />
         </div>
         <div className="caption panel" aria-live="polite">
           <div>
-            <h3>{title}</h3>
-            <p>{desc}</p>
+            <h3>
+              {mobile ? "Mobile field assistant" : "Operations dashboard"}
+            </h3>
+            <p>
+              {mobile
+                ? "Match equipment photos to inspection instructions and open the relevant manual on site."
+                : "Track the time and cost of each task and see which exceptions need a human decision."}
+            </p>
           </div>
-          <Link className="plain" href={url}>
-            {cta}
-            <ArrowUpRight size={17} />
+          <Link
+            className="plain"
+            href={
+              mobile
+                ? "/services/ai-autonomous-agents"
+                : "/services/data-intelligence"
+            }
+          >
+            {mobile ? "Explore AI agents" : "Explore data services"}↗
           </Link>
         </div>
       </div>
@@ -141,7 +143,7 @@ export function Method() {
   const [opened, set] = useState(0);
   return (
     <section className="wrap blockSection methodGrid">
-      <EditorialImage name="glass" />
+      <EditorialImage name="studio" />
       <div>
         <div className="eyebrow">
           <span className="line" />
@@ -158,70 +160,13 @@ export function Method() {
             >
               <small>0{i + 1}</small>
               {label}
-              {opened === i ? <Minus /> : <Plus />}
+              <span aria-hidden="true">{opened === i ? "−" : "+"}</span>
             </button>
             <div aria-hidden={opened !== i}>
               <p>{copy}</p>
             </div>
           </div>
         ))}
-      </div>
-    </section>
-  );
-}
-
-// Replace these illustrative quotes and roles with approved client copy before publication.
-const samples = [
-  [
-    "We used to open three different systems to answer a delivery question. Now the order, the latest update and the next step are all on one screen.",
-    "Operations lead",
-    "Logistics",
-  ],
-  [
-    "The prototype showed us exactly where our support team needed to step in. That gave us the confidence to automate the routine questions.",
-    "Support director",
-    "Retail",
-  ],
-  [
-    "Our engineers could follow every decision the assistant made, right back to the source document. That made the handover straightforward.",
-    "Engineering lead",
-    "Enterprise software",
-  ],
-];
-export function Stories() {
-  const [index, select] = useState(0);
-  const [quote, role, industry] = samples[index];
-  return (
-    <section className="stories">
-      <EditorialImage name="studio" />
-      <div className="wrap blockSection">
-        <div className="quotes panel">
-          <div className="eyebrow">
-            <span className="line" />
-            Client stories
-          </div>
-          <div key={index} aria-live="polite">
-            <blockquote>“{quote}”</blockquote>
-            <p>
-              {role} · {industry}
-            </p>
-          </div>
-          <div className="switch">
-            <span>0{index + 1} / 03</span>
-            <button
-              aria-label="Previous testimonial"
-              onClick={() => select((index + 2) % 3)}
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              aria-label="Next testimonial"
-              onClick={() => select((index + 1) % 3)}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

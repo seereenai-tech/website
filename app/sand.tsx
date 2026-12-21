@@ -1,8 +1,9 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import NextImage from "next/image";
 export default function Sand() {
   const host = useRef<HTMLDivElement>(null),
+    camel = useRef<HTMLImageElement>(null),
     [logo, set] = useState(false),
     [paused, pause] = useState(false);
   const manual = useRef<number | null>(null);
@@ -47,14 +48,11 @@ export default function Sand() {
         import("three"),
         import("gsap"),
       ]);
-      const images = await Promise.all(
-        ["camel", "logo"].map(async (name) => {
-          const img = new Image();
-          img.src = "/" + name + ".png";
-          await img.decode();
-          return img;
-        }),
-      );
+      if (dead || !camel.current) return;
+      const logoImage = new Image();
+      logoImage.src = "/logo.png";
+      const images = [camel.current, logoImage];
+      await Promise.all(images.map((image) => image.decode()));
       if (dead) return;
       const renderer = new T.WebGLRenderer({ alpha: true, antialias: false });
       const scene = new T.Scene(),
@@ -181,14 +179,31 @@ gl_PointSize=size*(.5+seed*1.3);
   }
   return (
     <>
-      <div className="dunes" />
+      <div className="dunes">
+        <NextImage src="/dunes.png" fill alt="" sizes="100vw" loading="eager" />
+      </div>
       <div
         className={
           "figure " + (logo ? "symbol " : "") + (paused ? "paused" : "")
         }
+        role="img"
+        aria-label={
+          logo
+            ? "Seereen AI monogram formed from sand"
+            : "Camel silhouette formed from sand"
+        }
         ref={host}
       >
-        <div className="camel" />
+        <NextImage
+          className="camel"
+          ref={camel}
+          src="/camel.png"
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 46vw"
+          style={{ objectFit: "contain" }}
+          preload
+        />
         <div className="fallback" />
       </div>
       <div className="controls">
@@ -196,16 +211,16 @@ gl_PointSize=size*(.5+seed*1.3);
           aria-label={paused ? "Play motion" : "Pause motion"}
           onClick={() => pause(!paused)}
         >
-          {paused ? <Play size={13} /> : <Pause size={13} />}
+          {paused ? "▶" : "Ⅱ"}
         </button>
         <span aria-live="polite">
           {logo ? "02" : "01"} <i /> 02
         </span>
         <button aria-label="Previous formation" onClick={toggle}>
-          <ArrowLeft size={16} />
+          ←
         </button>
         <button aria-label="Next formation" onClick={toggle}>
-          <ArrowRight size={16} />
+          →
         </button>
       </div>
     </>

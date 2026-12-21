@@ -4,22 +4,35 @@ import "./style.css";
 import "./experience.css";
 import { Motion } from "./experience";
 import { Header, Footer } from "./shell";
-export const metadata = {
-  title: {
-    default: "Seereen AI — Engineering Intelligence Into Business",
-    template: "%s | Seereen AI",
-  },
-  description:
-    "Custom software, autonomous agents and AI transformation for businesses and enterprises.",
+import type { Metadata } from "next";
+import { site, indexable } from "./seo";
+export const metadata: Metadata = {
+  metadataBase: site,
+  applicationName: "Seereen AI",
+  robots: indexable
+    ? {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      }
+    : { index: false, follow: false },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   icons: { icon: "/logo.png" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <a className="skipLink" href="#content">
+          Skip to content
+        </a>
         <Header />
         <Motion />
-        <main>{children}</main>
+        <main id="content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { services } from "./data";
-const email = "info.seereenai@gmail.com";
-const phone = "+919358383671";
+import { sendInquiry } from "./contact-details";
 function Assessment() {
   const [type, set] = useState(0),
     [hours, h] = useState("80"),
@@ -79,7 +78,7 @@ function Assessment() {
     </div>
   );
 }
-function Lab() {
+export function Lab({ standalone = false }: { standalone?: boolean } = {}) {
   const [sample, set] = useState(
       "I was charged twice. Can you refund my second payment?",
     ),
@@ -88,7 +87,7 @@ function Lab() {
     const hits = [
       ["Billing", "refund|charg(e|ed)|invoice"],
       ["Account access", "password|log ?in|sign ?in"],
-      ["Sales", "price|quote|demo"],
+      ["Sales", "pric(e|ing)|quote|demo"],
     ]
       .map(([team, pattern]) => [
         team,
@@ -109,7 +108,11 @@ function Lab() {
   }
   return (
     <div className="tool">
-      <h3>Support routing</h3>
+      {standalone ? (
+        <h2 className="rowTitle">Support routing</h2>
+      ) : (
+        <h3>Support routing</h3>
+      )}
       <p>
         Rules-based demonstration. Try a refund, password or pricing request.
         Use fictional data only.
@@ -135,9 +138,10 @@ function Lab() {
 export default function Tools({ page }: { page: string }) {
   const [index, set] = useState(0),
     [scope, size] = useState(0),
-    [body, draft] = useState(""),
-    [copied, copy] = useState(false);
-  if (page === "labs") return <Lab />;
+    [status, setStatus] = useState<
+      "idle" | "sending" | "sent" | "error" | "activation"
+    >("idle");
+  if (page === "labs") return <Lab standalone />;
   if (page === "assessment") return <Assessment />;
   const project = page === "project",
     careers = page === "careers";
@@ -148,21 +152,40 @@ export default function Tools({ page }: { page: string }) {
       : "Free consultation request";
   const base = [10, 15, 5, 5, 10, 8][index] * [1, 2, 4][scope];
   return (
-    <>
-      <form
-        onChange={() => {
-          draft("");
-          copy(false);
-        }}
-        onSubmit={(e) => {
-          e.preventDefault();
-          draft(
-            Array.from(new FormData(e.currentTarget).entries())
-              .map(([k, v]) => k + ": " + v)
-              .join("\n"),
+    <form
+      method="post"
+      aria-busy={status === "sending"}
+      onChange={() => setStatus("idle")}
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (status === "sending") return;
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        if (project)
+          data.set(
+            "Illustrative estimate",
+            "$" + base + "k to $" + base * 2 + "k USD",
           );
-        }}
-      >
+        setStatus("sending");
+        const result = await sendInquiry(subject, data);
+        if (result === "sent") {
+          form.reset();
+          set(0);
+          size(0);
+        }
+        setStatus(result);
+      }}
+    >
+      <fieldset className="inquiryFields" disabled={status === "sending"}>
+        <input
+          type="text"
+          name="_honey"
+          style={{ display: "none" }}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         {project && (
           <>
             <label>
@@ -196,24 +219,23 @@ export default function Tools({ page }: { page: string }) {
           </>
         )}
         <label>
-          Name
-          <input required name="Name" autoComplete="name" maxLength={100} />
+          Name (optional)
+          <input name="Name" autoComplete="name" maxLength={100} />
         </label>
         <label>
           Email
           <input
             required
             type="email"
-            name="Email"
+            name="email"
             autoComplete="email"
             maxLength={150}
           />
         </label>
         {!project && !careers && (
           <label>
-            Preferred time and time zone
+            Preferred time and time zone (optional)
             <input
-              required
               name="Availability"
               maxLength={120}
               placeholder="Tuesday afternoon, IST"
@@ -222,53 +244,46 @@ export default function Tools({ page }: { page: string }) {
         )}
         <label>
           {careers
-            ? "Introduction and portfolio link"
+            ? "Introduction (portfolio link optional)"
             : "What would you like to build or improve?"}
           <textarea required name="Message" maxLength={750} />
         </label>
-        <button className="pill">Prepare Email →</button>
-        {body && (
-          <>
-            <p className="result">{body}</p>
-            <p>
-              Send this draft in your email app or copy it and send it to{" "}
-              {email}.
-            </p>
-            <div className="actions">
-              <a
-                className="pill"
-                href={
-                  "mailto:" +
-                  email +
-                  "?subject=" +
-                  encodeURIComponent(subject) +
-                  "&body=" +
-                  encodeURIComponent(body)
-                }
-              >
-                Open Email App ↗
-              </a>
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(body);
-                    copy(true);
-                  } catch {
-                    window.prompt("Copy your message", body);
-                  }
-                }}
-              >
-                {copied ? "Copied" : "Copy message"}
-              </button>
-            </div>
-          </>
-        )}
-      </form>
-      <div className="flex flex-wrap gap-6 accent">
-        <a href={"mailto:" + email}>{email}</a>
-        <a href={"tel:" + phone}>+91 93583 83671</a>
+        <div className="formPrivacy">
+          <p>
+            Leave out passwords, payment details and confidential records.{" "}
+            <Link href="/privacy-policy" target="_blank" rel="noopener">
+              Privacy policy (opens in a new tab)
+            </Link>
+          </p>
+          <label>
+            <input
+              required
+              type="checkbox"
+              name="Consent"
+              value="Agreed to FormSubmit delivery and Seereen AI processing for this enquiry"
+            />
+            I agree to send my details through FormSubmit so Seereen AI can
+            handle this request.
+          </label>
+        </div>
+        <button type="submit" className="pill disabled:opacity-60">
+          {status === "sending"
+            ? "Sending…"
+            : project
+              ? "Submit project"
+              : careers
+                ? "Send careers enquiry"
+                : "Request consultation"}
+        </button>
+      </fieldset>
+      <div role="status" className="empty:hidden">
+        {status === "sent" &&
+          "Thank you. Your submission was sent to Seereen AI."}
+        {status === "activation" &&
+          "This form is awaiting activation. Please contact us using the footer links."}
+        {status === "error" &&
+          "We couldn’t confirm your submission. Please try again or use the contact details in the footer."}
       </div>
-    </>
+    </form>
   );
 }

@@ -20,29 +20,11 @@ body {
 button,
 a {
   cursor: pointer;
-  transition:
-    color 0.25s,
-    background 0.25s,
-    transform 0.25s;
 }
 a:hover,
 button:hover,
 .accent {
   color: var(--gold);
-}
-header {
-  position: relative;
-  width: 100%;
-  z-index: 10;
-  border-bottom: 1px solid #ffdeb21c;
-  background: #160e0a;
-}
-header.home {
-  position: absolute;
-  background: transparent;
-}
-header .wrap {
-  height: clamp(82px, 7vw, 108px);
 }
 .brand {
   display: inline-flex;
@@ -90,15 +72,13 @@ nav button {
 }
 .drop {
   position: absolute;
-  top: 40px;
-  left: -24px;
+  top: calc(100% + 10px);
+  left: 0;
   width: max-content;
   min-width: 195px;
   padding: 12px;
-  background: #24170f;
+  background: #20150ffa;
   border: 1px solid var(--rule);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px #0006;
 }
 .drop a {
   display: block;
@@ -110,7 +90,6 @@ nav button {
   gap: 20px;
   background: var(--gold);
   color: #23150b;
-  border-radius: 40px;
   padding: 17px 25px;
   font-size: 14px;
   font-weight: 700;
@@ -118,7 +97,6 @@ nav button {
 .pill:hover {
   color: #160d07;
   background: #ffe2b7;
-  transform: translateY(-2px);
 }
 .outlineBtn {
   border: 1px solid #efcc9d92;
@@ -134,14 +112,7 @@ nav button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 76% 55%,
-      #492510 0%,
-      #251409 30%,
-      transparent 63%
-    ),
-    linear-gradient(114deg, #100c09, #1d110a 75%, #130c08);
+  background: linear-gradient(110deg, #110c09, #24150d);
 }
 .heroInner {
   min-height: clamp(780px, 100svh, 1100px);
@@ -231,7 +202,6 @@ p {
   border: 1px solid #efcc9d66;
   height: 40px;
   width: 40px;
-  border-radius: 50%;
   justify-content: center;
   color: var(--gold);
   background: #150e0870;
@@ -258,7 +228,6 @@ p {
 .dunes {
   inset: auto 0 0;
   height: min(54vw, 88%);
-  background: url(/dunes.png) center/100% 100% no-repeat;
   filter: saturate(0.72);
   opacity: 0.88;
   mask-image: linear-gradient(to top, transparent, black 15%);
@@ -278,7 +247,6 @@ p {
   height: 100%;
 }
 .camel {
-  background: url(/camel.png) center/contain no-repeat;
   transition: opacity 1s 0.55s;
   animation: shine 6s infinite alternate;
 }
@@ -319,7 +287,9 @@ h2,
 .row div {
   flex: 1;
 }
-h3 {
+h3,
+.rowTitle {
+  margin: 0;
   font-size: 23px;
   font-weight: 550;
   line-height: 1.25;
@@ -331,8 +301,7 @@ h3 {
 }
 .band,
 .sub {
-  background:
-    radial-gradient(ellipse at top right, #39200f, transparent 60%), #170f0a;
+  background: #170f0a;
 }
 .band h2,
 .sub h1 {
@@ -343,7 +312,7 @@ h3 {
   margin-top: 30px;
 }
 footer {
-  padding: 65px 0;
+  padding: 65px 0 24px;
   border-top: 1px solid var(--rule);
 }
 footer a:not(.brand) {
@@ -354,6 +323,22 @@ footer a:not(.brand) {
 }
 footer a:hover {
   text-decoration: underline;
+}
+.footerBase {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  color: #decebe;
+}
+footer .footerSocials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+footer .footerSocials a:is(:hover, :focus-visible) {
+  color: var(--gold);
 }
 .sub {
   min-height: 70vh;
@@ -386,7 +371,6 @@ select {
   background: #211710;
   color: white;
   padding: 14px;
-  border-radius: 10px;
   border: 1px solid #edcfa755;
   margin-top: 8px;
   color-scheme: dark;
@@ -404,8 +388,8 @@ textarea {
   margin: 0;
 }
 .result {
-  border-left: 2px solid var(--gold);
   padding: 14px 20px;
+  border: 1px solid var(--rule);
   background: #ffdeb109;
   white-space: pre-line;
 }
@@ -451,7 +435,7 @@ textarea {
     top: 100%;
     left: 0;
     right: 0;
-    background: #1d130e;
+    background: #1d130ef7;
     padding: 28px var(--pad);
     max-height: 80svh;
     overflow: auto;
@@ -559,7 +543,8 @@ textarea {
   .row {
     gap: 13px;
   }
-  h3 {
+  h3,
+  .rowTitle {
     font-size: 21px;
   }
   .sub h1 {

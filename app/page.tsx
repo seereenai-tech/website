@@ -1,21 +1,15 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  ArrowRight,
-  BrainCircuit,
-  CodeXml,
-  Compass,
-  Workflow,
-  ChartNoAxesCombined,
-  Cloud,
-} from "lucide-react";
+import Image from "next/image";
 import { services, slug } from "./data";
+import { Lab } from "./tools";
 import Sand from "./sand";
-import { Showcase, Stories, Method } from "./experience";
+import { Showcase, Method } from "./experience";
+import { pageMeta, Schema } from "./seo";
+export const metadata = pageMeta("");
 export default function Home() {
   return (
     <>
+      <Schema />
       <div className="journey">
         <section className="hero">
           <Sand />
@@ -38,15 +32,15 @@ export default function Home() {
               </p>
               <div className="actions">
                 <Link href="/contact" className="pill">
-                  Book a Free Consultation <ArrowUpRight size={18} />
+                  Book a Free Consultation ↗
                 </Link>
                 <Link href="/project" className="plain">
-                  Start a Project <ArrowRight size={18} />
+                  Start a Project →
                 </Link>
               </div>
             </div>
             <a href="#showcase" className="scroll">
-              <ArrowDown size={16} /> Scroll to explore
+              ↓ Scroll to explore
             </a>
           </div>
         </section>
@@ -60,36 +54,51 @@ export default function Home() {
         <h2>
           What we <em>build.</em>
         </h2>
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div className="serviceIndex">
           {services.map(([title, text], i) => {
-            const Icon = [
-              BrainCircuit,
-              CodeXml,
-              Compass,
-              Workflow,
-              ChartNoAxesCombined,
-              Cloud,
-            ][i];
             return (
               <Link
-                className="row panel"
+                className="row"
                 href={"/services/" + slug(title)}
                 key={title}
               >
-                <Icon className="accent" size={28} strokeWidth={1.4} />
+                <small className="accent">0{i + 1}</small>
                 <div>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </div>
-                <ArrowUpRight />
+                ↗
               </Link>
             );
           })}
         </div>
       </section>
       <Method />
-      <Stories />
+      <section className="wrap labDemo blockSection">
+        <div>
+          <div className="eyebrow">Seereen Labs</div>
+          <h2>
+            Try the <em>prototype.</em>
+          </h2>
+          <p>
+            See how a support request reaches the right team. Change the message
+            to test what happens when two departments need to respond.
+          </p>
+        </div>
+        <Lab />
+      </section>
       <section className="band">
+        <Image
+          src="/dunes.png"
+          fill
+          sizes="100vw"
+          alt=""
+          style={{
+            objectFit: "cover",
+            objectPosition: "center bottom",
+            zIndex: -2,
+          }}
+        />
         <div className="wrap blockSection">
           <div className="eyebrow">
             <span className="line" />
@@ -103,7 +112,7 @@ export default function Home() {
             each month.
           </p>
           <Link className="pill" href="/assessment">
-            Assess My Workflow <ArrowUpRight size={18} />
+            Assess My Workflow ↗
           </Link>
         </div>
       </section>

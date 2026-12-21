@@ -1,0 +1,9 @@
+.preview/
+.private/
+.env*
+*.tsbuildinfo
+Seereen-*.png
+Seereen-*.pdf
+Seereen-Vercel.zip
+public/glass.png
+public/mobile.png

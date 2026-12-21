@@ -4,3 +4,5 @@ node_modules
 .private
 *.tsbuildinfo
 .preview
+.vercel
+Seereen-Vercel.zip

@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pages, services, slug } from "../data";
-import { ArrowUpRight } from "lucide-react";
 import Tools from "../tools";
+import { policies } from "../policies";
 import { EditorialImage } from "../experience";
+import { routes, pageMeta, Schema } from "../seo";
+import { serviceDetails } from "../service-details";
 type Props = { params: Promise<{ route: string[] }> };
-const routes = [
-  ...Object.keys(pages),
-  ...services.map((s) => "services/" + slug(s[0])),
-];
+export const dynamicParams = false;
 export function generateStaticParams() {
   return routes.map((r) => ({ route: r.split("/") }));
 }
@@ -20,12 +19,13 @@ function info(route: string[]) {
     p,
     item,
     data:
-      pages[p] || ([item![0], item![1], []] as [string, string, string[][]]),
+      policies[p] ||
+      pages[p] ||
+      ([item![0], item![1], []] as [string, string, string[][]]),
   };
 }
 export async function generateMetadata({ params }: Props) {
-  const { data } = info((await params).route);
-  return { title: data[0], description: data[1] };
+  return pageMeta(info((await params).route).p);
 }
 export default async function Page({ params }: Props) {
   const {
@@ -33,6 +33,44 @@ export default async function Page({ params }: Props) {
     item,
     data: [title, intro, rows],
   } = info((await params).route);
+  if (policies[p])
+    return (
+      <article className="wrap blockSection policy">
+        <Schema path={p} />
+        <Link className="eyebrow" href="/">
+          ← Seereen AI
+        </Link>
+        <h1>
+          {title}
+          <span>.</span>
+        </h1>
+        <p>{intro}</p>
+        {rows.map(([heading, text]) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+        {p === "privacy-policy" && (
+          <p>
+            <a href="https://formsubmit.co/privacy.pdf">
+              FormSubmit privacy policy (PDF)
+            </a>{" "}
+            · <Link href="/cookie-policy">Cookie policy</Link>
+          </p>
+        )}
+        {p === "cookie-policy" && (
+          <p>
+            <a href="https://policies.google.com/technologies/cookies">
+              Google’s cookie information
+            </a>
+          </p>
+        )}
+        <a className="plain" href="#business">
+          Contact Seereen AI ↓
+        </a>
+      </article>
+    );
   const target =
     p === "case-studies"
       ? "labs"
@@ -40,26 +78,27 @@ export default async function Page({ params }: Props) {
         ? "assessment"
         : "contact";
   const visual = item
-    ? ["mobile", "ops", "studio", "glass", "ops", "glass"][
+    ? ["field", "ops", "studio", "studio", "ops", "studio"][
         services.indexOf(item)
       ]
     : (
         {
-          services: "glass",
-          industries: "studio",
+          services: "studio",
+          industries: "field",
           solutions: "ops",
           about: "studio",
-          labs: "mobile",
+          labs: "field",
           careers: "studio",
           project: "ops",
-          assessment: "glass",
-          insights: "glass",
+          assessment: "studio",
+          insights: "studio",
           contact: "studio",
-          "case-studies": "mobile",
+          "case-studies": "ops",
         } as Record<string, string>
       )[p];
   return (
     <section className="sub">
+      <Schema path={p} />
       <div className="wrap blockSection">
         <div className="pageLead">
           <div>
@@ -72,7 +111,7 @@ export default async function Page({ params }: Props) {
             </h1>
             <p>{intro}</p>
           </div>
-          <EditorialImage name={visual} />
+          <EditorialImage name={visual} preload />
         </div>
         {rows.length > 0 && (
           <div className="listing grid md:grid-cols-2 gap-x-16">
@@ -81,7 +120,7 @@ export default async function Page({ params }: Props) {
                 <>
                   <span className="accent">0{i + 1}</span>
                   <div>
-                    <h3>{label}</h3>
+                    <h2 className="rowTitle">{label}</h2>
                     <p>{desc}</p>
                   </div>
                 </>
@@ -92,8 +131,7 @@ export default async function Page({ params }: Props) {
                   key={label}
                   href={"/services/" + slug(label)}
                 >
-                  {content}
-                  <ArrowUpRight />
+                  {content}↗
                 </Link>
               ) : (
                 <article className="row" key={label}>
@@ -106,11 +144,16 @@ export default async function Page({ params }: Props) {
         {item && (
           <div className="listing">
             {item.slice(2).map((s) => (
-              <Link key={s} className="row" href="/project">
-                <h3>{s}</h3>
-                <ArrowUpRight />
-              </Link>
+              <article key={s} className="row">
+                <div>
+                  <h2 className="rowTitle">{s}</h2>
+                  <p>{serviceDetails[s]}</p>
+                </div>
+              </article>
             ))}
+            <Link className="plain accent" href="/project">
+              Estimate a project →
+            </Link>
           </div>
         )}
         {["contact", "project", "assessment", "labs", "careers"].includes(p) ? (
@@ -122,7 +165,7 @@ export default async function Page({ params }: Props) {
               : target === "assessment"
                 ? "Assess a workflow"
                 : "Book a Free Consultation"}{" "}
-            <ArrowUpRight size={17} />
+            ↗
           </Link>
         )}
       </div>
