@@ -139,7 +139,13 @@ export default function Tools({ page }: { page: string }) {
   const [index, set] = useState(0),
     [scope, size] = useState(0),
     [status, setStatus] = useState<
-      "idle" | "sending" | "sent" | "error" | "activation"
+      | "idle"
+      | "sending"
+      | "waiting"
+      | "sent"
+      | "error"
+      | "activation"
+      | "unconfirmed"
     >("idle");
   if (page === "labs") return <Lab standalone />;
   if (page === "assessment") return <Assessment />;
@@ -151,14 +157,14 @@ export default function Tools({ page }: { page: string }) {
       ? "Careers enquiry"
       : "Free consultation request";
   const base = [10, 15, 5, 5, 10, 8][index] * [1, 2, 4][scope];
+  const pending = status === "sending" || status === "waiting";
   return (
     <form
       method="post"
-      aria-busy={status === "sending"}
       onChange={() => setStatus("idle")}
       onSubmit={async (event) => {
         event.preventDefault();
-        if (status === "sending") return;
+        if (pending || status === "unconfirmed") return;
         const form = event.currentTarget;
         if (!form.reportValidity()) return;
         const data = new FormData(form);
@@ -168,7 +174,9 @@ export default function Tools({ page }: { page: string }) {
             "$" + base + "k to $" + base * 2 + "k USD",
           );
         setStatus("sending");
+        const slow = window.setTimeout(() => setStatus("waiting"), 8000);
         const result = await sendInquiry(subject, data);
+        window.clearTimeout(slow);
         if (result === "sent") {
           form.reset();
           set(0);
@@ -177,7 +185,11 @@ export default function Tools({ page }: { page: string }) {
         setStatus(result);
       }}
     >
-      <fieldset className="inquiryFields" disabled={status === "sending"}>
+      <fieldset
+        className="inquiryFields"
+        disabled={pending}
+        aria-busy={pending}
+      >
         <input
           type="text"
           name="_honey"
@@ -266,23 +278,41 @@ export default function Tools({ page }: { page: string }) {
             handle this request.
           </label>
         </div>
-        <button type="submit" className="pill disabled:opacity-60">
-          {status === "sending"
-            ? "Sending…"
-            : project
-              ? "Submit project"
-              : careers
-                ? "Send careers enquiry"
-                : "Request consultation"}
+        <button
+          type="submit"
+          disabled={status === "unconfirmed"}
+          className="pill disabled:opacity-60"
+        >
+          {status === "waiting"
+            ? "Awaiting confirmation…"
+            : status === "sending"
+              ? "Sending…"
+              : project
+                ? "Submit project"
+                : careers
+                  ? "Send careers enquiry"
+                  : "Request consultation"}
         </button>
       </fieldset>
       <div role="status" className="empty:hidden">
+        {status === "waiting" &&
+          "We’re still waiting for confirmation. Please leave this page open. You don’t need to submit again."}
         {status === "sent" &&
           "Thank you. Your submission was sent to Seereen AI."}
         {status === "activation" &&
           "This form is awaiting activation. Please contact us using the footer links."}
         {status === "error" &&
-          "We couldn’t confirm your submission. Please try again or use the contact details in the footer."}
+          "The delivery service rejected this request. Please check your details or contact us using the footer links."}
+        {status === "unconfirmed" && (
+          <>
+            Your message may have reached us, but we didn’t receive
+            confirmation. Please avoid sending it twice. You can{" "}
+            <a className="accent underline" href="#business">
+              contact us directly
+            </a>{" "}
+            to check.
+          </>
+        )}
       </div>
     </form>
   );

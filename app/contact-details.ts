@@ -5,9 +5,16 @@ export const phones = [
   { number: "+917017530506", label: "+91 70175 30506" },
 ];
 
+// Public submission identifier, distinct from the one-time activation link.
+const formEndpoint =
+  "https://formsubmit.co/ajax/5cee51b0278fc87e3bb2b32ccc5bfa37";
+
 export async function sendInquiry(subject: string, data: FormData) {
+  // The provider took 106 seconds to acknowledge a successful production request.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 180_000);
   try {
-    const response = await fetch("https://formsubmit.co/ajax/" + email, {
+    const response = await fetch(formEndpoint, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -18,16 +25,23 @@ export async function sendInquiry(subject: string, data: FormData) {
         _subject: "Seereen AI | " + subject,
         _template: "table",
       }),
-      signal: AbortSignal.timeout(20000),
+      signal: controller.signal,
     });
-    if (!response.ok) return "error";
+    if (!response.ok) {
+      return response.status >= 500 || response.status === 408
+        ? "unconfirmed"
+        : "error";
+    }
     const result = await response.json();
     // FormSubmit also returns HTTP 200 for an unconfirmed inbox.
     if (result.success === true || result.success === "true") return "sent";
-    return /activation|activate form/i.test(result.message)
-      ? "activation"
-      : "error";
+    if (/activation|activate form/i.test(result.message)) return "activation";
+    if (result.success === false || result.success === "false") return "error";
+    return "unconfirmed";
   } catch {
-    return "error";
+    // A lost response cannot tell us whether mail was already forwarded.
+    return "unconfirmed";
+  } finally {
+    clearTimeout(timeout);
   }
 }
