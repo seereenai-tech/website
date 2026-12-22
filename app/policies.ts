@@ -97,7 +97,7 @@ export const policies: Record<string, [string, string, string[][]]> = {
     [
       [
         "Getting around",
-        "Use Tab to reach the skip link, navigation, forms and controls. Use Enter to follow links, Space to toggle checkboxes and Escape to dismiss menus. The homepage includes a pause control for the animated artwork.",
+        "Use Tab to reach the skip link, navigation, forms and controls. Use Enter to follow links, Space to toggle checkboxes and Escape to dismiss menus. Turn on reduced motion in your device settings to disable the animated page introductions and scrolling effects.",
       ],
       [
         "Getting help",

@@ -2,6 +2,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 import "./experience.css";
+import "./interior.css";
 import { Motion } from "./experience";
 import { Header, Footer } from "./shell";
 import type { Metadata } from "next";

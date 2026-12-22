@@ -35,7 +35,7 @@ export function Testimonials() {
       aria-labelledby="quotes-title"
     >
       <h2 className="eyebrow" id="quotes-title">
-        <span className="line testimonialLine" /> Client's experiences
+        <span className="line testimonialLine" /> Client experiences
       </h2>
       <div className="quoteSlides" aria-live="polite" aria-atomic="true">
         {testimonials.map(({ quote, role, industry }, position) => (

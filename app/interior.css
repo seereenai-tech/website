@@ -1,0 +1,359 @@
+body:has(.interior) {
+  & header {
+    position: absolute;
+    top: 0;
+    background: transparent;
+  }
+  & footer {
+    background: #090807;
+  }
+}
+.interior {
+  --cream: #fff6e7;
+  --gold: #ffc291;
+  --rule: #ffebd635;
+  color: var(--cream);
+  background: linear-gradient(#110c09 40%, #20130e 67%, #090807);
+  & .innerLead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    min-height: clamp(580px, 53vw, 950px);
+    background: #110c09;
+    padding: 150px 0 80px;
+  }
+  & .innerScenery,
+  & .innerScenery:after {
+    position: absolute;
+    inset: 0;
+  }
+  & .innerScenery {
+    z-index: -1;
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+  & .innerScenery img {
+    object-fit: cover;
+    object-position: 73% center;
+  }
+  & .innerScenery:after {
+    content: "";
+    background:
+      linear-gradient(#00131770, transparent 35%),
+      linear-gradient(90deg, #0f0b09aa, transparent 72%);
+  }
+  & .eyebrow {
+    color: inherit;
+    letter-spacing: 0.22em;
+    width: fit-content;
+  }
+  & .eyebrow:after {
+    content: "";
+    width: 44px;
+    height: 1px;
+    background: #fff6e780;
+  }
+  & .eyebrow:hover {
+    color: var(--gold);
+  }
+  & .innerCopy h1 {
+    font-size: clamp(60px, 7.6vw, 148px);
+    letter-spacing: -0.055em;
+    word-spacing: 0.055em;
+    line-height: 1.03;
+    margin: 26px 0;
+    max-width: 66%;
+    text-wrap: balance;
+  }
+  & .innerCopy em {
+    color: inherit;
+  }
+  & .innerCopy p {
+    color: inherit;
+    max-width: min(46vw, 590px);
+    font-size: clamp(17px, 1.36vw, 23px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  & .innerBody {
+    padding: clamp(34px, 4vw, 80px) 0 clamp(84px, 9vw, 160px);
+  }
+  & .listing {
+    margin: 0;
+    gap: 0;
+  }
+  & .row {
+    align-items: baseline;
+    gap: 3vw;
+    padding: clamp(28px, 3.5vw, 72px) 0;
+  }
+  & .row .accent {
+    letter-spacing: 0.14em;
+    font-size: 13px;
+  }
+  & .row div {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 4vw;
+    align-items: baseline;
+  }
+  & .rowTitle {
+    font-size: clamp(26px, 2.55vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  & .row p {
+    margin: 0;
+    max-width: 68ch;
+  }
+  & p {
+    color: #ebdacf;
+  }
+  & .roundArrow {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    font-size: 20px;
+  }
+  & .row:is(:hover, :focus-visible) .roundArrow {
+    background: var(--cream);
+    color: var(--ink);
+    translate: 0 -4px;
+  }
+  & .innerActions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-top: 38px;
+    border-top: 1px solid var(--rule);
+  }
+  & .pill {
+    border-radius: 60px;
+    color: #21160f;
+    background: var(--cream);
+    margin: 0;
+  }
+  & .pill:hover {
+    background: var(--gold);
+    translate: 0 -3px;
+  }
+  & .policy {
+    padding-top: 0;
+  }
+  & .policy h2 {
+    font-weight: 500;
+  }
+  & .policy section:first-child {
+    margin-top: 0;
+  }
+  & .policy .plain {
+    color: var(--gold);
+  }
+}
+.interior:is(.interactive, .reading) {
+  background: linear-gradient(#110c09 30%, #071819 85%, #090807);
+  & .innerLead {
+    min-height: clamp(480px, 40vw, 820px);
+    padding-bottom: 100px;
+  }
+  & .innerCopy h1 {
+    font-size: clamp(54px, 6vw, 118px);
+  }
+  & .innerScenery img {
+    object-position: 74% 54%;
+  }
+  & .innerBody {
+    max-width: 840px;
+    position: relative;
+    margin-top: -55px;
+    padding-top: 0;
+  }
+  & .row div {
+    display: block;
+  }
+  & .row p {
+    margin-top: 12px;
+  }
+  & :is(.tool, form) {
+    margin: 0 auto;
+    max-width: none;
+    background: linear-gradient(145deg, #fff6e714, #ffffff04);
+    border: 1px solid var(--rule);
+    border-radius: clamp(20px, 2vw, 36px);
+    padding: clamp(20px, 3.6vw, 62px);
+    gap: 24px;
+  }
+  & :is(input:not([type="checkbox"], [type="range"]), textarea, select) {
+    background: #06161794;
+    border-radius: 12px;
+    border-color: var(--rule);
+    font-size: 16px;
+  }
+  & label {
+    min-width: 0;
+    color: var(--cream);
+  }
+  & :is(input, select, textarea):focus-visible {
+    outline: 1px solid var(--gold);
+  }
+  & option {
+    background: #091a1b;
+  }
+  & input[type="range"] {
+    accent-color: var(--gold);
+  }
+  & .result {
+    border-radius: 14px;
+    color: var(--gold);
+  }
+  & .tool p:empty {
+    display: none;
+  }
+  & .tool .accent {
+    width: fit-content;
+  }
+}
+@media (max-width: 920px) {
+  .interior {
+    & .row div {
+      display: block;
+    }
+    & .row p {
+      margin-top: 12px;
+    }
+    & .innerCopy h1 {
+      font-size: 7.7vw;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .interior,
+  .interior:is(.interactive, .reading) {
+    & .innerLead {
+      background: linear-gradient(#052529, #123136 55%, #110c09 85%);
+      min-height: 0;
+      padding: 130px 0 clamp(260px, 62vw, 385px);
+    }
+    & .innerScenery {
+      top: auto;
+      height: clamp(330px, 82vw, 490px);
+      mask-image: linear-gradient(transparent, #000 35%, #000 76%, transparent);
+    }
+    & .innerScenery img {
+      object-position: 94% center;
+    }
+    & .innerScenery:after {
+      background: linear-gradient(#05252999, transparent 52%);
+    }
+    & .innerCopy h1 {
+      font-size: clamp(34px, 11.6vw, 74px);
+      max-width: 100%;
+      margin: 20px 0;
+    }
+    & .innerCopy p {
+      max-width: 100%;
+      font-size: 16px;
+    }
+    & .row {
+      gap: 12px;
+      position: relative;
+    }
+    & .rowTitle {
+      font-size: 23px;
+    }
+    & a.row .rowTitle {
+      padding-right: 40px;
+    }
+    & .row p {
+      font-size: 16px;
+    }
+    & .roundArrow {
+      position: absolute;
+      right: 0;
+      top: 26px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+    & .innerBody {
+      padding-top: 0;
+      margin-top: 0;
+    }
+    & .innerActions {
+      flex-direction: column;
+    }
+    & .innerActions .pill {
+      width: 100%;
+    }
+    & .tool,
+    & form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .pill {
+      justify-self: stretch;
+    }
+  }
+  .interior:is(.interactive, .reading) .innerLead {
+    padding-bottom: 210px;
+  }
+  .interior:is(.interactive, .reading) .innerScenery {
+    height: 270px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interior :is(.pill, .roundArrow) {
+    transition:
+      background 0.3s,
+      color 0.3s,
+      translate 0.3s;
+  }
+  .innerCopy > * {
+    animation: enter 0.8s backwards;
+  }
+  .innerCopy h1 {
+    animation: innerRise 1s cubic-bezier(0.18, 0.8, 0.2, 1) backwards;
+  }
+  .innerCopy p {
+    animation-delay: 0.2s;
+  }
+  @supports (animation-timeline: view()) {
+    .innerLead {
+      view-timeline-name: --lead;
+    }
+    .innerScenery img,
+    .innerCopy {
+      animation: innerPan linear both;
+      animation-timeline: --lead;
+      animation-range: exit 0% exit 100%;
+    }
+    .innerCopy {
+      animation-name: innerFade;
+    }
+  }
+}
+@keyframes innerRise {
+  from {
+    transform: translateY(35px);
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(-16%);
+  }
+}
+@keyframes innerPan {
+  to {
+    transform: scale(1.19) translateY(7%);
+  }
+}
+@keyframes innerFade {
+  to {
+    transform: translateY(8vh);
+    opacity: 0;
+  }
+}

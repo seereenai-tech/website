@@ -1,0 +1,356 @@
+.desertHome {
+  --gold: #ffc291;
+  --rule: #ffebd635;
+  --cream: #fff6e7;
+  --night: #061617;
+  --space: clamp(78px, 9vw, 170px);
+  color: var(--cream);
+  background: linear-gradient(
+    #110c09,
+    #2d1811 22%,
+    #190f0c 48%,
+    var(--night) 76%
+  );
+  & p {
+    color: #ebdacf;
+    line-height: 1.6;
+  }
+  & h2:not(.eyebrow) {
+    font-size: clamp(46px, 6.5vw, 116px);
+    letter-spacing: -0.058em;
+    text-wrap: balance;
+  }
+  & em {
+    color: var(--cream);
+  }
+  & .eyebrow {
+    color: var(--cream);
+    letter-spacing: 0.23em;
+  }
+  & .line,
+  .eyebrow:after,
+  .labDemo .eyebrow:before {
+    content: "";
+    height: 1px;
+    width: 40px;
+    background: #fff6e780;
+  }
+  & .pill,
+  .tabs button,
+  .quoteNav button,
+  .row span {
+    border-radius: 100px;
+    transition:
+      color 0.3s,
+      background 0.3s,
+      translate 0.3s;
+  }
+  & .pill,
+  .tabs button[aria-pressed="true"] {
+    background: var(--cream);
+    color: #21160f;
+  }
+  & .pill:hover {
+    background: var(--gold);
+    translate: 0 -3px;
+  }
+  & .showcase {
+    padding-top: var(--space);
+    text-align: center;
+  }
+  & .showcase .eyebrow,
+  .testimonials .eyebrow {
+    justify-content: center;
+  }
+  & .showImage {
+    background: transparent;
+  }
+  & .tabs {
+    margin: 0 auto 32px;
+    padding: 5px;
+    width: fit-content;
+    gap: 0;
+    border: 1px solid var(--rule);
+    background: #fff6e70a;
+    border-radius: 50px;
+  }
+  & .tabs button {
+    border: none;
+    font-size: 14px;
+    padding: 12px 22px;
+  }
+  & .tabs button[aria-pressed="false"]:hover {
+    color: white;
+  }
+  & .scene,
+  .mirror,
+  .tool {
+    border-radius: clamp(18px, 2vw, 34px);
+    overflow: hidden;
+  }
+  & .scene {
+    aspect-ratio: 1.85;
+  }
+  & .caption {
+    text-align: left;
+    padding: 28px 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  & .caption a {
+    color: var(--cream);
+  }
+  & .caption a:hover {
+    color: var(--gold);
+  }
+  & .capabilities {
+    padding-block: var(--space);
+  }
+  & .serviceLayout {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 7vw;
+  }
+  & .mirror {
+    position: sticky;
+    top: 10svh;
+    height: min(80svh, 47vw);
+  }
+  & .mirror img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .row {
+    align-items: start;
+    grid-template-columns: auto 1fr auto;
+    padding: 30px 0;
+  }
+  & .row div {
+    display: block;
+  }
+  & .row p {
+    margin-top: 12px;
+  }
+  & .row small {
+    margin-top: 7px;
+    letter-spacing: 0.14em;
+  }
+  & .row span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    font-size: 19px;
+  }
+  & .row:is(:hover, :focus-visible) span {
+    background: var(--cream);
+    color: var(--ink);
+    translate: 0 -4px;
+  }
+  & .methodGrid {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    padding: var(--space) max(var(--pad), calc(50% - 760px));
+    display: flex;
+    justify-content: flex-end;
+  }
+  & .methodGrid .editorial {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+  }
+  & .methodGrid .editorial:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #12090770 43%,
+      #100b09ef 85%
+    );
+  }
+  & .methodGrid > div:last-child {
+    width: 51%;
+  }
+  & .methodGrid h2,
+  & .labDemo h2 {
+    font-size: clamp(44px, 5.6vw, 96px);
+  }
+  & .step button[aria-expanded="true"] {
+    color: var(--gold);
+  }
+  & .labDemo {
+    border: 0;
+    padding-block: var(--space);
+  }
+  & .tool {
+    background: linear-gradient(140deg, #fff6e710, #ffffff04);
+    box-shadow: 0 30px 80px #0002;
+  }
+  & .tool textarea {
+    background: #06161799;
+    border-radius: 14px;
+    min-height: 120px;
+  }
+  & .tool textarea:focus {
+    outline: 1px solid var(--gold);
+  }
+  & .tool p {
+    font-size: 15px;
+  }
+  & .tool p:empty {
+    display: none;
+  }
+  & .tool a {
+    justify-self: center;
+    font-size: 14px;
+  }
+  & .testimonials {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: var(--space);
+    gap: 44px;
+  }
+  & .testimonials h2,
+  & .quoteNav {
+    align-self: center;
+  }
+  & .quoteSlides {
+    max-width: 1050px;
+  }
+  & blockquote {
+    text-wrap: balance;
+  }
+  & .band {
+    background: var(--night);
+    overflow: hidden;
+    display: flex;
+    min-height: max(650px, 58vw);
+  }
+  & .band img {
+    object-position: right center;
+  }
+  & .band:before {
+    background:
+      linear-gradient(var(--night), transparent 12%, transparent 80%, #090807),
+      linear-gradient(90deg, #040808bf, transparent 75%);
+  }
+  & .band h2 {
+    max-width: 9em;
+  }
+  & .band p {
+    max-width: 425px;
+    color: var(--cream);
+  }
+}
+body:has(.desertHome) footer {
+  background: #090807;
+  border-top: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .desertHome :is(.mirror, .methodGrid .editorial, .band) img {
+      animation: desertPan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes desertPan {
+  from {
+    transform: scale(1.13) translateY(-5%);
+  }
+  to {
+    transform: scale(1.13) translateY(5%);
+  }
+}
+@media (max-width: 760px) {
+  .desertHome {
+    & .tabs button {
+      font-size: 13px;
+      padding: 11px 16px;
+    }
+    & .scene {
+      aspect-ratio: 1.42;
+    }
+    & .serviceLayout {
+      display: block;
+    }
+    & .mirror {
+      position: relative;
+      top: auto;
+      height: 106vw;
+      margin-bottom: 36px;
+    }
+    & .row {
+      gap: 12px;
+      padding: 24px 0;
+    }
+    & .row span {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+    }
+    & .methodGrid {
+      padding-top: 65vw;
+      padding-bottom: 0;
+    }
+    & .methodGrid .editorial {
+      height: 90vw;
+      aspect-ratio: auto;
+      mask-image: linear-gradient(
+        transparent,
+        black 20%,
+        black 50%,
+        transparent
+      );
+    }
+    & .methodGrid .editorial:after {
+      background: linear-gradient(transparent 40%, #121311);
+    }
+    & .methodGrid > div:last-child {
+      width: 100%;
+    }
+    & .labDemo {
+      gap: 36px;
+    }
+    & .labDemo h2 {
+      margin-bottom: 24px;
+    }
+    & .testimonials {
+      gap: 30px;
+    }
+    & .band {
+      min-height: 760px;
+    }
+    & .band img {
+      height: 78% !important;
+      mask-image: linear-gradient(black 70%, transparent);
+    }
+    & .band .blockSection {
+      margin-bottom: 0;
+      padding-bottom: 70px;
+    }
+    & .band:before {
+      background: linear-gradient(
+        var(--night),
+        transparent 10%,
+        transparent 40%,
+        #090807f2 58%,
+        #090807
+      );
+    }
+    & .band h2 {
+      font-size: 12vw;
+    }
+  }
+}
