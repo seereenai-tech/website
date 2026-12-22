@@ -79,7 +79,7 @@ export function Showcase() {
             Dashboard
           </button>
           <button aria-pressed={mobile} onClick={() => setMobile(true)}>
-            Field assistant
+            AI Assistant
           </button>
         </div>
         <div className="scene" key={String(mobile)}>
@@ -87,21 +87,19 @@ export function Showcase() {
             fill
             alt={
               mobile
-                ? "Mobile field assistant"
+                ? "AI Assistant"
                 : "Operations dashboard concept in the desert"
             }
             sizes="90vw"
-            src={mobile ? "/field.png" : "/ops.png"}
+            src={mobile ? "/ai-assistant.webp" : "/ops.png"}
           />
         </div>
         <div className="caption panel" aria-live="polite">
           <div>
-            <h3>
-              {mobile ? "Mobile field assistant" : "Operations dashboard"}
-            </h3>
+            <h3>{mobile ? "AI Assistant" : "Operations dashboard"}</h3>
             <p>
               {mobile
-                ? "Match equipment photos to inspection instructions and open the relevant manual on site."
+                ? "Ask a question, find answers in company documents, and open the source right from the conversation."
                 : "Track the time and cost of each task and see which exceptions need a human decision."}
             </p>
           </div>
