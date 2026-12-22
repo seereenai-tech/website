@@ -1,79 +1,8 @@
 .tool,
 .sub form,
-.caption,
-.controls {
+.caption {
   background: #21160f;
   border: 1px solid var(--rule);
-}
-.controls {
-  padding: 6px;
-  gap: 6px;
-}
-.controls button {
-  border-color: #f5c99535;
-}
-.controls button:first-child {
-  background: #efcc9d20;
-}
-.controls i {
-  background: linear-gradient(
-    to right,
-    var(--gold) var(--fill, 50%),
-    #ffeed540 0
-  );
-}
-.hero:has(.symbol) {
-  --fill: 100%;
-}
-.figure.ready .camel {
-  transition: none;
-  opacity: clamp(0, 1 - var(--blend, 0) * 3, 1);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero {
-    --travel: 0;
-  }
-  .intro > * {
-    animation: enter 0.88s cubic-bezier(0.2, 0.74, 0.22, 1) backwards;
-  }
-  .intro h1 {
-    animation-delay: 0.08s;
-  }
-  .intro p {
-    animation-delay: 0.16s;
-  }
-  .intro .actions {
-    animation-delay: 0.23s;
-  }
-  .dunes {
-    transform: translateY(calc(12% * var(--travel)))
-      scale(calc(1 + var(--travel) * 0.2));
-    transform-origin: 70% bottom;
-  }
-  .figure {
-    transform: translateY(calc(-6% * var(--travel)))
-      scale(calc(1 + var(--travel) * 0.08));
-  }
-
-  @media (min-width: 761px) and (min-height: 650px) {
-    .hero {
-      position: sticky;
-      top: 0;
-    }
-    .journey:after {
-      content: "";
-      display: block;
-      height: 66svh;
-      pointer-events: none;
-    }
-    .intro {
-      transform: translateY(calc(-4vh * var(--travel)));
-    }
-    .intro h1 em {
-      display: inline-block;
-      transform: translateX(calc(3vw * var(--travel)));
-    }
-  }
 }
 @keyframes enter {
   from {
@@ -339,14 +268,6 @@ select {
     margin: 0;
     padding: 22px;
     gap: 15px;
-  }
-  .controls {
-    padding: 4px;
-    gap: 4px;
-  }
-  .controls,
-  .scroll {
-    bottom: 10px;
   }
   .actions {
     flex-wrap: wrap;

@@ -11,41 +11,27 @@ export default function Home() {
   return (
     <>
       <Schema />
-      <div className="journey">
-        <section className="hero">
-          <Sand />
-          <div className="wrap heroInner">
-            <div className="intro">
-              <div className="eyebrow">
-                <span className="line" />
-                AI-NATIVE SOFTWARE COMPANY
-              </div>
-              <h1>
-                Engineering
-                <br />
-                <em>Intelligence</em>
-                <br />
-                Into Business<span>.</span>
-              </h1>
-              <p>
-                We build custom software, autonomous AI agents, and intelligent
-                automation for businesses and enterprises.
-              </p>
-              <div className="actions">
-                <Link href="/contact" className="pill">
-                  Book a Free Consultation ↗
-                </Link>
-                <Link href="/project" className="plain">
-                  Start a Project →
-                </Link>
-              </div>
+      <Sand>
+        <div className="wrap vistaFooter">
+          <div>
+            <p>
+              We build custom software, autonomous AI agents, and intelligent
+              automation for businesses and enterprises.
+            </p>
+            <div className="actions">
+              <Link href="/contact" className="pill">
+                Book a Free Consultation ↗
+              </Link>
+              <Link href="/project" className="plain">
+                Start a Project →
+              </Link>
             </div>
-            <a href="#showcase" className="scroll">
-              ↓ Scroll to explore
-            </a>
           </div>
-        </section>
-      </div>
+          <a href="#showcase" className="explore">
+            Scroll to explore <span>↓</span>
+          </a>
+        </div>
+      </Sand>
       <Showcase />
       <section id="services" className="wrap blockSection capabilities">
         <div className="eyebrow">

@@ -39,8 +39,7 @@ button:hover,
   font-weight: 400;
   margin-left: 6px;
 }
-.brand span,
-.fallback {
+.brand span {
   background: var(--gold);
   mask: url(/logo.png) center/contain no-repeat;
 }
@@ -54,10 +53,6 @@ nav button,
 .pill,
 .plain,
 .actions,
-.scroll,
-.controls,
-.controls span,
-.controls button,
 .eyebrow {
   display: flex;
   align-items: center;
@@ -108,27 +103,7 @@ nav button {
 .mobileOnly {
   display: none;
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(110deg, #110c09, #24150d);
-}
-.heroInner {
-  min-height: clamp(780px, 100svh, 1100px);
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 138px 0 118px;
-  pointer-events: none;
-}
-.intro {
-  pointer-events: auto;
-  max-width: 55%;
-}
-.eyebrow,
-.scroll,
-.controls span {
+.eyebrow {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.19em;
@@ -166,10 +141,6 @@ p {
   font-size: 17px;
   max-width: 610px;
 }
-.intro p {
-  max-width: min(38vw, 515px);
-  font-size: clamp(16px, 1.24vw, 21px);
-}
 .actions {
   gap: 32px;
   margin-top: 35px;
@@ -181,90 +152,6 @@ p {
 }
 .plain svg {
   color: var(--gold);
-}
-.scroll,
-.controls {
-  position: absolute;
-  bottom: 36px;
-  min-height: 40px;
-  pointer-events: auto;
-}
-.scroll {
-  font-size: 10px;
-  color: #ddcab6;
-}
-.controls {
-  right: max(var(--pad), calc(50% - 760px));
-  gap: 10px;
-  z-index: 3;
-}
-.controls button {
-  border: 1px solid #efcc9d66;
-  height: 40px;
-  width: 40px;
-  justify-content: center;
-  color: var(--gold);
-  background: #150e0870;
-}
-.controls button:hover {
-  background: #563519;
-}
-.controls span {
-  letter-spacing: 0.1em;
-  gap: 10px;
-  margin: 0 12px;
-}
-.controls i {
-  height: 1px;
-  width: 47px;
-  background: var(--gold);
-}
-.dunes,
-.figure {
-  position: absolute;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-.dunes {
-  inset: auto 0 0;
-  height: min(54vw, 88%);
-  filter: saturate(0.72);
-  opacity: 0.88;
-  mask-image: linear-gradient(to top, transparent, black 15%);
-}
-.figure {
-  width: min(46vw, 85vh, 920px);
-  right: 1.7%;
-  bottom: min(16.4vw, 26vh);
-  aspect-ratio: 1.5;
-  pointer-events: auto;
-  filter: saturate(0.65);
-}
-.figure > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.camel {
-  transition: opacity 1s 0.55s;
-  animation: shine 6s infinite alternate;
-}
-@keyframes shine {
-  to {
-    filter: brightness(1.13);
-  }
-}
-.paused .camel {
-  animation-play-state: paused;
-}
-.symbol .camel,
-.fallback {
-  opacity: 0;
-  transition: opacity 0.75s;
-}
-.symbol:not(.ready) .fallback {
-  opacity: 1;
 }
 .blockSection {
   padding: 100px 0;
@@ -393,29 +280,12 @@ textarea {
   background: #ffdeb109;
   white-space: pre-line;
 }
-@media (min-width: 1800px) {
-  .figure {
-    right: calc(50% - 850px);
-  }
-}
 @media (max-width: 1050px) {
   nav {
     gap: 18px;
   }
   .actions {
     gap: 18px;
-  }
-  .intro {
-    max-width: 60%;
-  }
-  .intro p {
-    max-width: 450px;
-  }
-  .figure {
-    bottom: 22%;
-  }
-  .dunes {
-    height: 66%;
   }
 }
 @media (max-width: 920px) {
@@ -445,20 +315,8 @@ textarea {
     max-width: 100%;
     margin-top: 12px;
   }
-  .heroInner {
-    min-height: 720px;
-  }
-  .intro h1 {
-    font-size: 6.9vw;
-  }
-  .intro p {
-    max-width: 42vw;
-  }
   .actions {
     flex-wrap: wrap;
-  }
-  .figure {
-    bottom: 25%;
   }
 }
 @media (max-width: 760px) {
@@ -479,51 +337,8 @@ textarea {
     gap: 7px;
     margin-right: 14px;
   }
-  .heroInner {
-    align-items: start;
-    padding: 120px 0 calc(68vw + 100px);
-    min-height: 0;
-  }
-  .intro {
-    max-width: 100%;
-    width: 100%;
-  }
-  .intro h1 {
-    font-size: clamp(44px, 11.9vw, 78px);
-    margin: 21px 0;
-  }
-  .intro p {
-    font-size: 16px;
-    max-width: 490px;
-  }
-  .figure {
-    width: 88%;
-    right: 5%;
-    bottom: calc(20vw + 40px);
-  }
-  .dunes {
-    height: 67vw;
-    width: 150%;
-    left: -55%;
-    bottom: 30px;
-  }
-  .eyebrow,
-  .scroll {
+  .eyebrow {
     font-size: 9px;
-  }
-  .controls,
-  .scroll {
-    bottom: 16px;
-  }
-  .controls {
-    gap: 6px;
-  }
-  .controls button {
-    width: 34px;
-    height: 34px;
-  }
-  .controls span {
-    display: none;
   }
   .actions {
     margin-top: 24px;
@@ -549,34 +364,6 @@ textarea {
   }
   .sub h1 {
     font-size: 42px;
-  }
-}
-@media (min-width: 761px) and (max-height: 780px) {
-  .heroInner {
-    min-height: max(675px, 100svh);
-    padding: 112px 0 92px;
-  }
-  .intro h1 {
-    margin: 19px 0;
-  }
-  .intro .actions {
-    margin-top: 25px;
-  }
-  .scroll,
-  .controls {
-    bottom: 19px;
-  }
-  .figure {
-    width: min(46vw, 80vh);
-    bottom: 24%;
-  }
-  .dunes {
-    height: 73%;
-  }
-}
-@media (max-width: 760px) {
-  .figure {
-    bottom: calc(18vw + 36px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
