@@ -209,6 +209,26 @@ function SocialLinks() {
           />
         </svg>
       </a>
+      <a
+        href="https://www.linkedin.com/company/seereen-ai"
+        aria-label="LinkedIn"
+        title="LinkedIn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2.6 3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM5.1 9.7V19h3V9.7h-3Zm5 0V19h3v-4.6c0-1.4.3-2.4 1.7-2.4s1.5 1.2 1.5 2.5V19h3v-5.1c0-2.7-.6-4.5-3.5-4.5-1.4 0-2.4.8-2.8 1.5V9.7h-2.9Z"
+          />
+        </svg>
+      </a>
     </div>
   );
 }
